@@ -1,2 +1,41 @@
-<header class="site-nav"><div class="wrap nav-inner"><a class="brand" href="/" aria-label="Aklan home"><span class="brand-mark">A</span><span>AKLAN<small>ROOTS · REEFS · REVELRY</small></span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button><nav class="nav-links" aria-label="Main navigation"><a href="/">Discover</a><a href="/landmarks">Landmarks</a><a href="/festivals">Festivals</a><a href="/visit">Visitor guide</a></nav><a class="nav-cta" href="/visit">Plan your visit <span>↗</span></a></div></header>
-<style>.site-nav{position:absolute;inset:0 0 auto;z-index:30;color:white;border-bottom:1px solid #ffffff30}.nav-inner{height:88px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:11px;align-items:center;font-weight:700;letter-spacing:.12em;font-size:.88rem}.brand small{display:block;font-size:.48rem;letter-spacing:.19em;margin-top:4px;color:#ffffffb5}.brand-mark{height:39px;width:39px;border:1px solid #d9a441;border-radius:50%;display:grid;place-items:center;color:#d9a441;font:1.4rem 'Playfair Display'}.nav-links{display:flex;align-items:center;gap:35px;font-size:.78rem}.nav-links a{transition:color .2s}.nav-links a:hover{color:#e7bd68}.nav-cta{padding:12px 17px;border:1px solid #ffffff82;border-radius:2px;font-size:.75rem}.nav-cta span{color:#e7bd68;margin-left:10px}.menu-toggle{display:none}@media(max-width:760px){.nav-inner{height:72px}.menu-toggle{display:grid;background:none;border:0;gap:6px;padding:10px;z-index:3}.menu-toggle span{width:22px;height:1px;background:white}.nav-cta{display:none}.nav-links{display:none;position:fixed;inset:0;background:#17382d;flex-direction:column;justify-content:center;gap:28px;font:1.5rem 'Playfair Display'}.nav-links.is-open{display:flex}}</style>
+<header class="site-nav"><div class="wrap nav-inner"><a class="brand" href="/" aria-label="Aklan home"><span class="brand-mark">A</span><span>AKLAN<small>ROOTS · REEFS · REVELRY</small></span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span></button><nav id="main-navigation" class="nav-links" aria-label="Main navigation"><div class="mobile-menu-head"><a class="mobile-brand" href="/" aria-label="Aklan home"><span class="brand-mark">A</span><span>AKLAN.</span></a><button class="menu-close" type="button" aria-label="Close navigation"><span aria-hidden="true">×</span></button></div><a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Discover</a><a href="/landmarks" aria-current={Astro.url.pathname === '/landmarks' ? 'page' : undefined}>Landmarks</a><a href="/festivals" aria-current={Astro.url.pathname === '/festivals' ? 'page' : undefined}>Festivals</a><a href="/visit" aria-current={Astro.url.pathname === '/visit' ? 'page' : undefined}>Visitor guide</a><button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><span class="theme-icon theme-sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span><span class="theme-icon theme-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/><path d="M16.5 3.5v3m-1.5-1.5h3"/></svg></span><span class="theme-label">Theme</span></button></nav><a class="nav-cta" href="/visit">Plan your visit <span>↗</span></a></div></header>
+<style>
+.site-nav{position:absolute;inset:0 0 auto;z-index:30;color:white;border-bottom:1px solid #ffffff30}
+.nav-inner{height:88px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:11px;align-items:center;font-weight:700;letter-spacing:.12em;font-size:.88rem}
+.brand small{display:block;font-size:.48rem;letter-spacing:.19em;margin-top:4px;color:#ffffffb5}
+.brand-mark{height:39px;width:39px;border:1px solid #d9a441;border-radius:50%;display:grid;place-items:center;color:#d9a441;font:1.4rem 'Playfair Display'}
+.nav-links{display:flex;align-items:center;gap:35px;font-size:.78rem}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:#e7bd68}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:44px;min-height:44px;padding:8px 10px;border:1px solid #ffffff70;border-radius:2px;background:transparent;color:inherit;font:500 .75rem 'DM Sans',sans-serif;cursor:pointer}
+.theme-icon{display:block;width:18px;height:18px;line-height:1}.theme-icon svg{display:block;width:100%;height:100%}.theme-moon{display:none}.theme-toggle.is-dark .theme-sun{display:none}.theme-toggle.is-dark .theme-moon{display:block}
+.theme-label{display:none}
+.nav-cta{padding:12px 17px;border:1px solid #ffffff82;border-radius:2px;font-size:.75rem}
+.nav-cta span{color:#e7bd68;margin-left:10px}
+.menu-toggle,.mobile-menu-head{display:none}
+@media(max-width:760px){
+  .nav-inner{height:calc(72px + env(safe-area-inset-top, 0px));padding-top:env(safe-area-inset-top, 0px)}
+  .menu-toggle{display:grid;place-content:center;gap:6px;width:48px;height:48px;padding:0;background:none;border:0;z-index:3;cursor:pointer}
+  .menu-toggle span{width:22px;height:1px;background:white}
+  .nav-cta{display:none}
+  .nav-links{position:fixed;inset:0;z-index:4;display:flex;overflow-y:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:env(safe-area-inset-top, 0px) max(24px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) max(24px, env(safe-area-inset-left, 0px));background:#12372d;color:#fff;font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.45rem,5vw,2rem);line-height:1.2;letter-spacing:.01em;visibility:hidden;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .24s ease,transform .24s ease,visibility .24s}
+  .nav-links.is-open{visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto}
+  .mobile-menu-head{display:flex;align-items:center;justify-content:space-between;min-height:calc(76px + env(safe-area-inset-top, 0px));margin:0 -2px clamp(28px,6vh,56px);font-family:'DM Sans',sans-serif}
+  .mobile-brand{display:flex;align-items:center;gap:12px;font-size:.95rem;font-weight:700;letter-spacing:.14em}
+  .mobile-brand .brand-mark{width:42px;height:42px;font-size:1.45rem}
+  .menu-close{display:grid;place-items:center;width:48px;height:48px;border:1px solid #ffffff45;border-radius:50%;background:transparent;color:white;font:300 2rem/1 'DM Sans',sans-serif;cursor:pointer}
+  .nav-links>a{position:relative;display:flex;align-items:center;min-height:clamp(62px,10svh,82px);padding:8px 0;border-bottom:1px solid #ffffff26;color:#fff;text-align:left;white-space:nowrap}
+  .nav-links>a::after{position:absolute;bottom:-1px;left:0;width:34px;height:2px;background:#d9a441;content:'';transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+  .nav-links>a[aria-current="page"]::after{transform:scaleX(1)}
+  .nav-links>a[aria-current="page"]{color:#f1d18d}
+  .theme-toggle{align-self:flex-start;justify-content:flex-start;margin-top:clamp(24px,5vh,40px);padding:12px 0;border:0;color:#c4cfc5;font-size:.9rem}
+  .theme-label{display:inline}
+}
+@media(max-width:760px) and (orientation:landscape){
+  .nav-links{font-size:clamp(1.2rem,4vh,1.55rem)}
+  .mobile-menu-head{min-height:calc(60px + env(safe-area-inset-top, 0px));margin-bottom:clamp(8px,2vh,16px)}
+  .nav-links>a{min-height:clamp(48px,12vh,58px)}
+}
+@media(prefers-reduced-motion:reduce){.nav-links,.nav-links>a::after{transition:none}}
+</style>
