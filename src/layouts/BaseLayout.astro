@@ -1,0 +1,19 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+const { title = site.title, description = site.intro } = Astro.props;
+---
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="generator" content={Astro.generator}/><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta name="theme-color" content="#17382d"/><title>{title}</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"/></head><body><div class="progress" aria-hidden="true"></div><slot/><script>
+import { gsap } from 'gsap'; import { ScrollTrigger } from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce) {
+  gsap.from('.hero-copy > *', { y: 26, opacity: 0, duration: .85, stagger: .12, ease: 'power3.out', delay: .1 });
+  gsap.from('.hero-photo', { scale: 1.06, duration: 1.7, ease: 'power2.out' });
+  gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) => gsap.to(el, { y: 0, opacity: 1, duration: .8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
+  gsap.to('.progress', { width: '100%', ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: .25 } });
+}
+const menu = document.querySelector<HTMLButtonElement>('.menu-toggle'); const nav = document.querySelector<HTMLElement>('.nav-links');
+menu?.addEventListener('click', () => { const opened = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(opened)); nav?.classList.toggle('is-open', opened); document.body.classList.toggle('menu-open', opened); });
+nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('is-open'); menu?.setAttribute('aria-expanded','false'); document.body.classList.remove('menu-open'); }));
+</script></body></html>

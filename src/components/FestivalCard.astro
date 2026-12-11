@@ -1,0 +1,5 @@
+---
+const { festival, index = 0 } = Astro.props;
+---
+<article class="festival reveal"><div class="festival-image image-frame"><img src={festival.image} alt={festival.alt} loading="lazy"/><span>0{index + 1}</span></div><div class="festival-copy"><div class="eyebrow">{festival.place}</div><h3 class="serif">{festival.name}</h3><p>{festival.description}</p></div></article>
+<style>.festival{display:grid;grid-template-columns:1fr 1.05fr;gap:45px;align-items:center;padding:34px 0;border-top:1px solid #d9d7ce}.festival:nth-child(even) .festival-image{order:2}.festival-image{position:relative;height:320px}.festival-image img{width:100%;height:100%;object-fit:cover}.festival-image span{position:absolute;bottom:15px;left:18px;color:white;font:1.3rem 'Playfair Display'}.festival-copy .eyebrow{color:#79583a}.festival-copy h3{font-size:2.4rem;font-weight:500;margin:10px 0 12px}.festival-copy p{max-width:480px;line-height:1.8;color:#686d63;font-size:.9rem}@media(max-width:700px){.festival{grid-template-columns:1fr;gap:22px}.festival:nth-child(even) .festival-image{order:initial}.festival-image{height:250px}.festival-copy h3{font-size:1.9rem}}</style>

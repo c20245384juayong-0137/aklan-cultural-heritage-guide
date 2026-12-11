@@ -1,0 +1,5 @@
+---
+const { eyebrow, title, image, alt, intro } = Astro.props;
+---
+<section class="page-hero" style={`--hero:url('${image}')`}><div class="wrap page-copy hero-copy"><div class="eyebrow">{eyebrow}</div><h1 class="serif">{title}</h1><p>{intro}</p></div><span class="photo-credit">Aklan · Philippines</span></section>
+<style>.page-hero{height:530px;min-height:420px;position:relative;display:flex;align-items:flex-end;color:white;padding:0 0 67px;background:linear-gradient(90deg,#10271ee8,#10271e45 70%),linear-gradient(0deg,#10271eaa,transparent 70%),var(--hero) center 45%/cover}.page-copy h1{font:500 clamp(3.4rem,8vw,6.2rem)/1 'Playfair Display';margin:18px 0}.page-copy p{max-width:580px;font-size:1rem;line-height:1.75;color:#f1f0e9}.page-copy .eyebrow{color:#e4b65a}.photo-credit{position:absolute;right:26px;bottom:22px;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#ffffffba}@media(max-width:650px){.page-hero{height:490px;padding-bottom:50px}.photo-credit{right:16px}}</style>
