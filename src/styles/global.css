@@ -2,31 +2,3 @@
 @import 'tailwindcss';
 @theme { --color-forest: #17382d; --color-cream: #f7f4ec; --color-gold: #d9a441; --color-earth: #79583a; --color-sage: #a9b7a1; --color-charcoal: #20251f; --font-display: 'Playfair Display', Georgia, serif; --font-body: 'DM Sans', sans-serif; }
 :root{color-scheme:light;scroll-behavior:smooth}*{box-sizing:border-box}body{margin:0;background:#f7f4ec;color:#20251f;font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}button,a{ -webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d9a441;outline-offset:3px}.serif{font-family:'Playfair Display',Georgia,serif}.wrap{width:min(1240px,calc(100% - 48px));margin-inline:auto}.eyebrow{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}.reveal{opacity:0;transform:translateY(26px)}.image-frame{overflow:hidden;border-radius:5px}.image-frame img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.image-frame:hover img{transform:scale(1.045)}.progress{position:fixed;z-index:60;top:0;left:0;height:3px;width:0;background:#d9a441}.menu-open{overflow:hidden}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-
-/* Site-wide dark theme. The light palette remains the default. */
-html.dark{color-scheme:dark;--dark-bg:#121a16;--dark-surface:#1b2922;--dark-card:#22332a;--dark-text:#f7f4ec;--dark-muted:#c4cfc5;--dark-border:#3a4a40;--dark-gold:#d9a441}
-html.dark body{background:var(--dark-bg);color:var(--dark-text)}
-body,body :is(h1,h2,h3,p,a,span,strong,li,label,button,input,select,textarea,section,article,footer){transition:background-color .24s ease,color .24s ease,border-color .24s ease,box-shadow .24s ease}
-html.dark .featured,html.dark .etiquette,html.dark .contact-section{background:var(--dark-surface)}
-html.dark .info-panel,html.dark .contact-form{background:var(--dark-card)}
-html.dark .overview-copy p,html.dark .festival-intro>p,html.dark .etiquette-inner>div>p,html.dark .festival-copy p,html.dark .schedule-note,html.dark .visitor-intro p,html.dark .info-panel p,html.dark .office-note span,html.dark .contact-copy>p,html.dark .form-note,html.dark .privacy,html.dark .place-card p,html.dark .place-meta,html.dark .catalog-head span,html.dark .local-note,html.dark .intro-block>span,html.dark .explore-item p{color:var(--dark-muted)}
-html.dark .festival-intro .eyebrow,html.dark .etiquette .eyebrow,html.dark .overview-copy .eyebrow,html.dark .section-head .eyebrow,html.dark .explore>.eyebrow,html.dark .visitor-intro .eyebrow,html.dark .info-panel .eyebrow,html.dark .contact-copy .eyebrow,html.dark .intro-block .eyebrow,html.dark .catalog-head .eyebrow,html.dark .festival-copy .eyebrow{color:#e6bd69}
-html.dark .overview h2 em,html.dark .section-head h2 em,html.dark .explore h2 em,html.dark .culture-copy h2 em,html.dark .contact-copy h2 em{color:#e6bd69}
-html.dark .explore-links,html.dark .explore-item,html.dark .visitor-intro,html.dark .intro-block,html.dark .etiquette ul,html.dark .etiquette li,html.dark .office-note,html.dark .contact-aside,html.dark .festival,html.dark .place-card .text-link{border-color:var(--dark-border)}
-html.dark .explore-item b,html.dark .text-link span,html.dark .info-icon,html.dark .contact-aside span{color:#e6bd69}
-html.dark .explore-item:hover h3,html.dark .text-link:hover{color:#e6bd69}
-html.dark .info-panel strong,html.dark .form-note strong{color:var(--dark-text)}
-html.dark .info-no{color:#9eaaa0}
-html.dark .contact-aside{color:var(--dark-muted)}
-html.dark .contact-form{border-color:var(--dark-border)}
-html.dark .form-grid label{color:var(--dark-muted)}
-html.dark .form-grid input,html.dark .form-grid select,html.dark .form-grid textarea{background:#17231c;border-color:var(--dark-border);color:var(--dark-text)}
-html.dark .form-grid select option{background:#17231c;color:var(--dark-text)}
-html.dark .submit{background:var(--dark-gold);color:#17382d}
-html.dark .submit span{color:#17382d}
-html.dark .feedback{color:var(--dark-muted)}
-html.dark .btn-light{background:var(--dark-gold);color:#17382d}
-html.dark .btn-light span{color:#17382d}
-html.dark .place-card .image-frame{background:var(--dark-card)}
-html.dark .footer{background:#0d1511}
-html.dark .theme-toggle{border-color:#ffffff60}

@@ -3,18 +3,7 @@ import '../styles/global.css';
 import { site } from '../data/site';
 const { title = site.title, description = site.intro } = Astro.props;
 ---
-<!doctype html><html lang="en"><head><script is:inline>
-  (() => {
-    let theme = 'light';
-    try {
-      const saved = localStorage.getItem('aklan-theme');
-      theme = saved === 'dark' || saved === 'light' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    } catch {
-      theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-  })();
-</script><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="generator" content={Astro.generator}/><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta name="theme-color" content="#17382d"/><title>{title}</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"/></head><body><div class="progress" aria-hidden="true"></div><slot/><script>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="generator" content={Astro.generator}/><meta name="description" content={description}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta name="theme-color" content="#17382d"/><title>{title}</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"/></head><body><div class="progress" aria-hidden="true"></div><slot/><script>
 import { gsap } from 'gsap'; import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,66 +13,7 @@ if (!reduce) {
   gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) => gsap.to(el, { y: 0, opacity: 1, duration: .8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
   gsap.to('.progress', { width: '100%', ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: .25 } });
 }
-const themeButtons = document.querySelectorAll<HTMLButtonElement>('.theme-toggle');
-const updateThemeButtons = () => {
-  const dark = document.documentElement.classList.contains('dark');
-  themeButtons.forEach((button) => {
-    button.setAttribute('aria-pressed', String(dark));
-    button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-    button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
-    button.classList.toggle('is-dark', dark);
-  });
-};
-themeButtons.forEach((button) => button.addEventListener('click', () => {
-  const dark = !document.documentElement.classList.contains('dark');
-  document.documentElement.classList.toggle('dark', dark);
-  try { localStorage.setItem('aklan-theme', dark ? 'dark' : 'light'); } catch {}
-  updateThemeButtons();
-}));
-updateThemeButtons();
-const menu = document.querySelector<HTMLButtonElement>('.menu-toggle');
-const nav = document.querySelector<HTMLElement>('.nav-links');
-const closeButton = document.querySelector<HTMLButtonElement>('.menu-close');
-const mobileQuery = window.matchMedia('(max-width: 760px)');
-nav?.setAttribute('aria-hidden', String(mobileQuery.matches));
-mobileQuery.addEventListener('change', () => { closeMenu(false); nav?.setAttribute('aria-hidden', String(mobileQuery.matches)); });
-const closeMenu = (restoreFocus = true) => {
-  if (!menu || !nav) return;
-  menu.setAttribute('aria-expanded', 'false');
-  menu.setAttribute('aria-label', 'Open navigation');
-  nav.setAttribute('aria-hidden', String(mobileQuery.matches));
-  nav.classList.remove('is-open');
-  document.body.classList.remove('menu-open');
-  if (restoreFocus && mobileQuery.matches) menu.focus();
-};
-menu?.addEventListener('click', () => {
-  if (!nav) return;
-  const opened = menu.getAttribute('aria-expanded') !== 'true';
-  menu.setAttribute('aria-expanded', String(opened));
-  menu.setAttribute('aria-label', opened ? 'Close navigation' : 'Open navigation');
-  nav.setAttribute('aria-hidden', String(!opened));
-  nav.classList.toggle('is-open', opened);
-  document.body.classList.toggle('menu-open', opened);
-  if (opened) closeButton?.focus();
-});
-closeButton?.addEventListener('click', () => closeMenu());
-nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => closeMenu(false)));
-document.addEventListener('keydown', (event) => {
-  if (menu?.getAttribute('aria-expanded') !== 'true' || !nav) return;
-  if (event.key === 'Escape') {
-    closeMenu();
-    return;
-  }
-  if (event.key !== 'Tab') return;
-  const focusable = Array.from(nav.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
-  const first = focusable[0];
-  const last = focusable[focusable.length - 1];
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault();
-    last?.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault();
-    first?.focus();
-  }
-});
+const menu = document.querySelector<HTMLButtonElement>('.menu-toggle'); const nav = document.querySelector<HTMLElement>('.nav-links');
+menu?.addEventListener('click', () => { const opened = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(opened)); nav?.classList.toggle('is-open', opened); document.body.classList.toggle('menu-open', opened); });
+nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('is-open'); menu?.setAttribute('aria-expanded','false'); document.body.classList.remove('menu-open'); }));
 </script></body></html>
