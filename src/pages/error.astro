@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Message not sent | Aklan" description="The message could not be sent. Please try again.">
+  <main class="form-result wrap">
+    <div class="eyebrow">Aklan visitor guide</div>
+    <h1 class="serif">Something went wrong.</h1>
+    <p>Your message could not be sent. Please check the form and try again.</p>
+    <a class="result-link" href="/visit#contact">Return to the contact form</a>
+  </main>
+</BaseLayout>
+<style>.form-result{min-height:70vh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-block:100px}.form-result .eyebrow{color:#79583a}.form-result h1{font-size:clamp(3rem,8vw,5rem);margin:16px 0}.form-result p{max-width:38rem;line-height:1.8;color:#676b62}.result-link{margin-top:20px;color:#79583a;border-bottom:1px solid currentColor;padding-bottom:6px}html.dark .form-result .eyebrow,html.dark .result-link{color:#e6bd69}html.dark .form-result p{color:#c4cfc5}</style>
